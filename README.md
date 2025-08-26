@@ -1,4 +1,6 @@
-# FRRouting
+# Building a Local Internet Routing Protocol Simulator for Safe Network Testing
+
+Related blog at https://medium.com/towardsdev/building-a-local-internet-routing-protocol-simulator-for-safe-network-testing-7f4820683a51
 
 FRRouting (FRR) is a free and open source Internet routing protocol suite for Linux and Unix platforms. It implements BGP, OSPF, RIP, IS-IS, PIM, LDP, BFD, Babel, PBR, OpenFabric and VRRP, with alpha support for EIGRP and NHRP.
 
