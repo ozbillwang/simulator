@@ -1,0 +1,51 @@
+services:
+  r1:
+    image: quay.io/frrouting/frr:master
+    container_name: r1
+    command: ["/start-frr.sh"]
+    privileged: true
+    ports:
+      - "2221:22"
+      - "2161:161/udp"
+    volumes:
+      - ./start-frr.sh:/start-frr.sh:ro
+      - ./change.sh:/change.sh:ro
+    networks:
+      lab_net:
+        ipv4_address: 192.168.100.11
+
+  r2:
+    image: quay.io/frrouting/frr:master
+    container_name: r2
+    command: ["/start-frr.sh"]
+    privileged: true
+    ports:
+      - "2222:22"
+      - "2162:161/udp"
+    volumes:
+      - ./start-frr.sh:/start-frr.sh:ro
+    networks:
+      lab_net:
+        ipv4_address: 192.168.100.12
+
+  r3:
+    image: quay.io/frrouting/frr:master
+    container_name: r3
+    command: ["/start-frr.sh"]
+    privileged: true
+    ports:
+      - "2223:22"
+      - "2163:161/udp"
+    volumes:
+      - ./start-frr.sh:/start-frr.sh:ro
+    networks:
+      lab_net:
+        ipv4_address: 192.168.100.13
+
+networks:
+  lab_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 192.168.100.0/24
+
